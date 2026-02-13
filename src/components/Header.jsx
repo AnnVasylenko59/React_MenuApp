@@ -1,8 +1,10 @@
+import Logo from './Logo';
+
 const Header = ({ title }) => {
     return (
         <header className="navbar">
             <div className="nav-content">
-                <div className="logo">{title}</div>
+                <Logo text={title} />
                 <nav className="filter-buttons">
                     <span className="filter-btn active">Всі страви</span>
                     <span className="filter-btn">Сніданки</span>
