@@ -80,6 +80,9 @@ body {
   border-radius: 20px;
   font-size: 0.9rem;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .container {
@@ -167,9 +170,9 @@ body {
 }
 
 .heart-icon {
-  width: 22px;
-  height: 22px;
-  transition: color 0.2s ease;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .heart-icon.outline {

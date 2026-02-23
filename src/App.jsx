@@ -9,8 +9,9 @@ function App() {
     const [items, setItems] = useState(
         menuData.map(item => ({ ...item, isFavorite: false }))
     );
-
     const [activeCategory, setActiveCategory] = useState("Всі страви");
+
+    const categories = ["Всі страви", "Сніданки", "Обіди", "Напої"];
 
     const toggleFavorite = (id) => {
         setItems(prevItems =>
@@ -23,9 +24,8 @@ function App() {
     const filteredItems = activeCategory === "Всі страви"
         ? items
         : items.filter(item => item.category === activeCategory);
-    const favoriteCount = items.filter(item => item.isFavorite).length;
 
-    const categories = ["Всі страви", "Сніданки", "Обіди", "Напої"];
+    const favoriteCount = items.filter(item => item.isFavorite).length;
 
     return (
         <div className="app-container">
@@ -33,7 +33,7 @@ function App() {
                 title="MenuApp"
                 favoriteCount={favoriteCount}
                 activeCategory={activeCategory}
-                setActiveCategory={setActiveCategory}
+                onCategoryChange={setActiveCategory}
                 categories={categories}
             />
             <Main
