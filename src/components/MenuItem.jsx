@@ -1,6 +1,6 @@
 import React from 'react';
 
-const MenuItem = ({ id, title, price, category, description, img, isFavorite, onToggleFavorite }) => {
+const MenuItem = ({ id, title, price, category, description, img, isFavorite, onToggleFavorite, onDeleteItem }) => {
     return (
         <article className={`menu-card ${isFavorite ? 'favorite-card' : ''}`}>
             <div className="card-image">
@@ -29,7 +29,16 @@ const MenuItem = ({ id, title, price, category, description, img, isFavorite, on
             </div>
             <h2 className="item-title">{title}</h2>
             <p className="item-desc">{description}</p>
-            <button className="select-btn">Вибрати</button>
+
+            <div className="card-actions">
+                <button className="select-btn">Вибрати</button>
+                <button
+                    className="delete-btn"
+                    onClick={() => onDeleteItem(id)}
+                >
+                    Видалити
+                </button>
+            </div>
         </article>
     );
 };
