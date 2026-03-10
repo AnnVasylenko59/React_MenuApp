@@ -21,6 +21,17 @@ function App() {
         );
     };
 
+    const addItem = (newItem) => {
+        setItems(prevItems => [...prevItems, newItem]);
+    };
+
+    const deleteItem = (id) => {
+        const isConfirmed = window.confirm("Ви дійсно хочете видалити цю страву?");
+        if (isConfirmed) {
+            setItems(prevItems => prevItems.filter(item => item.id !== id));
+        }
+    };
+
     const filteredItems = activeCategory === "Всі страви"
         ? items
         : items.filter(item => item.category === activeCategory);
@@ -39,6 +50,9 @@ function App() {
             <Main
                 items={filteredItems}
                 onToggleFavorite={toggleFavorite}
+                onAddItem={addItem}
+                onDeleteItem={deleteItem} // Передаємо функцію вниз
+                categories={categories}
             />
             <Footer />
         </div>
