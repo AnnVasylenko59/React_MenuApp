@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Main from './components/Main';
 import Footer from './components/Footer';
@@ -6,12 +6,29 @@ import { menuData } from './data/data.js';
 import './styles/App.css';
 
 function App() {
-    const [items, setItems] = useState(
-        menuData.map(item => ({ ...item, isFavorite: false }))
-    );
+    const [items, setItems] = useState([]);
     const [activeCategory, setActiveCategory] = useState("Всі страви");
 
+    const [isLoaded, setIsLoaded] = useState(false);
+
     const categories = ["Всі страви", "Сніданки", "Обіди", "Напої"];
+
+    useEffect(() => {
+        const storedData = localStorage.getItem('menu-data');
+
+        if (storedData) {
+            setItems(JSON.parse(storedData));
+        } else {
+            setItems(menuData.map(item => ({ ...item, isFavorite: false })));
+        }
+        setIsLoaded(true);
+    }, []);
+
+    useEffect(() => {
+        if (isLoaded) {
+            localStorage.setItem('menu-data', JSON.stringify(items));
+        }
+    }, [items, isLoaded]);
 
     const toggleFavorite = (id) => {
         setItems(prevItems =>
