@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import MenuList from './MenuList';
 import ItemForm from './ItemForm';
+import ApiList from './ApiList';
 
 const Main = ({ items, onToggleFavorite, onAddItem, onDeleteItem, categories }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -32,6 +33,8 @@ const Main = ({ items, onToggleFavorite, onAddItem, onDeleteItem, categories }) 
                     <p>На жаль, у цій категорії поки що немає доступних страв.</p>
                 </div>
             )}
+
+            <ApiList />
         </main>
     );
 };
