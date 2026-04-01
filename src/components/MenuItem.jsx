@@ -1,11 +1,11 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
-const MenuItem = ({ id, title, price, category, description, img, isFavorite, onToggleFavorite, onDeleteItem }) => {
+const MenuItem = ({ id, title, price, category, desc, img, isFavorite, onToggleFavorite, onDeleteItem }) => {
     return (
         <article className={`menu-card ${isFavorite ? 'favorite-card' : ''}`}>
             <div className="card-image">
                 <img src={img} alt={title} />
-
                 <button
                     className={`favorite-btn ${isFavorite ? 'active' : ''}`}
                     onClick={() => onToggleFavorite(id)}
@@ -28,10 +28,12 @@ const MenuItem = ({ id, title, price, category, description, img, isFavorite, on
                 <span className="price">₴{price}</span>
             </div>
             <h2 className="item-title">{title}</h2>
-            <p className="item-desc">{description}</p>
+            <p className="item-desc">{desc}</p>
 
             <div className="card-actions">
-                <button className="select-btn">Вибрати</button>
+                <Link to={`/dish/${id}`} className="select-btn" style={{ textDecoration: 'none', textAlign: 'center' }}>
+                    Детальніше
+                </Link>
                 <button
                     className="delete-btn"
                     onClick={() => onDeleteItem(id)}

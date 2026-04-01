@@ -1,21 +1,24 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Main from './components/Main';
 import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import DishDetailsPage from './pages/DishDetailsPage';
+import NotFoundPage from './pages/NotFoundPage';
 import { menuData } from './data/data.js';
 import './styles/App.css';
 
 function App() {
     const [items, setItems] = useState([]);
     const [activeCategory, setActiveCategory] = useState("Всі страви");
-
     const [isLoaded, setIsLoaded] = useState(false);
 
     const categories = ["Всі страви", "Сніданки", "Обіди", "Напої"];
 
     useEffect(() => {
         const storedData = localStorage.getItem('menu-data');
-
         if (storedData) {
             setItems(JSON.parse(storedData));
         } else {
@@ -38,13 +41,10 @@ function App() {
         );
     };
 
-    const addItem = (newItem) => {
-        setItems(prevItems => [...prevItems, newItem]);
-    };
+    const addItem = (newItem) => { setItems(prevItems => [...prevItems, newItem]); };
 
     const deleteItem = (id) => {
-        const isConfirmed = window.confirm("Ви дійсно хочете видалити цю страву?");
-        if (isConfirmed) {
+        if (window.confirm("Ви дійсно хочете видалити цю страву?")) {
             setItems(prevItems => prevItems.filter(item => item.id !== id));
         }
     };
@@ -64,13 +64,24 @@ function App() {
                 onCategoryChange={setActiveCategory}
                 categories={categories}
             />
-            <Main
-                items={filteredItems}
-                onToggleFavorite={toggleFavorite}
-                onAddItem={addItem}
-                onDeleteItem={deleteItem}
-                categories={categories}
-            />
+
+            {/* МАРШРУТИЗАЦІЯ */}
+            <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/menu" element={
+                    <Main
+                        items={filteredItems}
+                        onToggleFavorite={toggleFavorite}
+                        onAddItem={addItem}
+                        onDeleteItem={deleteItem}
+                        categories={categories}
+                    />
+                } />
+                <Route path="/dish/:id" element={<DishDetailsPage items={items} />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+
             <Footer />
         </div>
     );
