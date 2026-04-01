@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Input, Button } from './ui';
 
 const ItemForm = ({ onAddItem, categories, onClose }) => {
     const [title, setTitle] = useState('');
@@ -55,27 +56,21 @@ const ItemForm = ({ onAddItem, categories, onClose }) => {
                         </div>
                     )}
 
-                    <div className="form-group">
-                        <label className="form-label">Назва страви:</label>
-                        <input
-                            className="form-input"
-                            type="text"
-                            value={title}
-                            onChange={(e) => setTitle(e.target.value)}
-                            placeholder="Наприклад: Сирники"
-                        />
-                    </div>
+                    <Input
+                        label="Назва страви:"
+                        type="text"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        placeholder="Наприклад: Сирники"
+                    />
 
-                    <div className="form-group">
-                        <label className="form-label">Ціна (₴):</label>
-                        <input
-                            className="form-input"
-                            type="number"
-                            value={price}
-                            onChange={(e) => setPrice(e.target.value)}
-                            placeholder="Наприклад: 120"
-                        />
-                    </div>
+                    <Input
+                        label="Ціна (₴):"
+                        type="number"
+                        value={price}
+                        onChange={(e) => setPrice(e.target.value)}
+                        placeholder="Наприклад: 120"
+                    />
 
                     <div className="form-group">
                         <label className="form-label">Категорія:</label>
@@ -100,9 +95,9 @@ const ItemForm = ({ onAddItem, categories, onClose }) => {
                         />
                     </div>
 
-                    <button type="submit" className="submit-btn">
+                    <Button variant="primary" size="lg" type="submit" style={{ width: '100%', marginTop: '10px' }}>
                         Додати в меню
-                    </button>
+                    </Button>
                 </form>
             </div>
         </div>

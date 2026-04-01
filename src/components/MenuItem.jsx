@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Card, Button } from './ui';
 
 const MenuItem = ({ id, title, price, category, desc, img, isFavorite, onToggleFavorite, onDeleteItem }) => {
     return (
-        <article className={`menu-card ${isFavorite ? 'favorite-card' : ''}`}>
-            <div className="card-image">
+        <Card hoverable className={isFavorite ? 'favorite-card' : ''} style={{ position: 'relative', overflow: 'hidden', padding: 0 }}>
+            <div className="card-image" style={{ marginBottom: 0 }}>
                 <img src={img} alt={title} />
                 <button
                     className={`favorite-btn ${isFavorite ? 'active' : ''}`}
@@ -23,25 +24,24 @@ const MenuItem = ({ id, title, price, category, desc, img, isFavorite, onToggleF
                 </button>
             </div>
 
-            <div className="card-header">
-                <span className="tag">{category}</span>
-                <span className="price">₴{price}</span>
-            </div>
-            <h2 className="item-title">{title}</h2>
-            <p className="item-desc">{desc}</p>
+            <Card.Body style={{ padding: 'var(--space-4)' }}>
+                <div className="card-header">
+                    <span className="tag">{category}</span>
+                    <span className="price">₴{price}</span>
+                </div>
+                <h2 className="item-title">{title}</h2>
+                <p className="item-desc">{desc}</p>
+            </Card.Body>
 
-            <div className="card-actions">
-                <Link to={`/dish/${id}`} className="select-btn" style={{ textDecoration: 'none', textAlign: 'center' }}>
-                    Детальніше
+            <Card.Footer style={{ padding: '0 var(--space-4) var(--space-4) var(--space-4)', borderTop: 'none', marginTop: 'auto' }}>
+                <Link to={`/dish/${id}`} style={{ textDecoration: 'none', flex: 2 }}>
+                    <Button variant="primary" style={{ width: '100%' }}>Детальніше</Button>
                 </Link>
-                <button
-                    className="delete-btn"
-                    onClick={() => onDeleteItem(id)}
-                >
+                <Button variant="danger" onClick={() => onDeleteItem(id)} style={{ flex: 1 }}>
                     Видалити
-                </button>
-            </div>
-        </article>
+                </Button>
+            </Card.Footer>
+        </Card>
     );
 };
 
