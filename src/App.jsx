@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import Header from './components/Header';
 import Main from './components/Main';
 import Footer from './components/Footer';
@@ -56,34 +57,35 @@ function App() {
     const favoriteCount = items.filter(item => item.isFavorite).length;
 
     return (
-        <div className="app-container">
-            <Header
-                title="MenuApp"
-                favoriteCount={favoriteCount}
-                activeCategory={activeCategory}
-                onCategoryChange={setActiveCategory}
-                categories={categories}
-            />
+        <ThemeProvider>
+            <div className="app-container">
+                <Header
+                    title="MenuApp"
+                    favoriteCount={favoriteCount}
+                    activeCategory={activeCategory}
+                    onCategoryChange={setActiveCategory}
+                    categories={categories}
+                />
 
-            {/* МАРШРУТИЗАЦІЯ */}
-            <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/menu" element={
-                    <Main
-                        items={filteredItems}
-                        onToggleFavorite={toggleFavorite}
-                        onAddItem={addItem}
-                        onDeleteItem={deleteItem}
-                        categories={categories}
-                    />
-                } />
-                <Route path="/dish/:id" element={<DishDetailsPage items={items} />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+                <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/menu" element={
+                        <Main
+                            items={filteredItems}
+                            onToggleFavorite={toggleFavorite}
+                            onAddItem={addItem}
+                            onDeleteItem={deleteItem}
+                            categories={categories}
+                        />
+                    } />
+                    <Route path="/dish/:id" element={<DishDetailsPage items={items} />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                </Routes>
 
-            <Footer />
-        </div>
+                <Footer />
+            </div>
+        </ThemeProvider>
     );
 }
 
